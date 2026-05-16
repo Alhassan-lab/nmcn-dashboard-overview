@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    @apply bg-canvas text-ink;
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    @apply bg-canvas-dark text-ink-dark;
+  }
+
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+  }
+
+  .dark *,
+  .dark *::before,
+  .dark *::after {
+    @apply border-border-dark;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl bg-surface shadow-card border border-border p-5 transition-colors;
+  }
+
+  .dark .card {
+    @apply bg-surface-dark shadow-cardDark border-border-dark;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  .kbd {
+    @apply rounded-md border border-border bg-surface-muted px-1.5 py-0.5 text-[10px] font-mono text-ink-muted;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(220 14% 80%);
+    border-radius: 6px;
+  }
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(220 14% 28%);
+  }
+}
+
+@layer utilities {
+  .num {
+    font-feature-settings: "tnum", "lnum";
+  }
+}

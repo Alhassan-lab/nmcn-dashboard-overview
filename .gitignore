@@ -1,0 +1,9 @@
+node_modules
+git-template/
+.next
+out
+dist
+.DS_Store
+.env*.local
+*.tsbuildinfo
+next-env.d.ts.bak
